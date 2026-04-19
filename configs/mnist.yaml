@@ -1,0 +1,49 @@
+# MNIST configuration — small model, fast iteration
+# Expected: ~30 min on single GPU, ~2-3 hours on CPU
+
+model:
+  in_channels: 1
+  out_channels: 1
+  base_channels: 64
+  channel_mults: [1, 2, 4]
+  num_res_blocks: 2
+  attention_resolutions: [7]    # attend at 7x7 feature maps (28→14→7)
+  dropout: 0.1
+  image_size: 28
+  num_classes: 10               # for classifier-free guidance
+  cfg_dropout: 0.1              # probability of dropping class label during training
+
+diffusion:
+  num_timesteps: 1000
+  schedule: "cosine"            # "linear" or "cosine"
+  beta_start: 0.0001            # only used for linear schedule
+  beta_end: 0.02                # only used for linear schedule
+  prediction_type: "epsilon"    # "epsilon" (noise) or "v" (velocity)
+
+training:
+  batch_size: 128
+  learning_rate: 2.0e-4
+  weight_decay: 0.0
+  num_epochs: 50
+  ema_decay: 0.9999
+  grad_clip: 1.0
+  save_every: 10                # save checkpoint every N epochs
+  sample_every: 5               # generate samples every N epochs
+  num_sample: 64                # number of samples to generate
+  num_workers: 4
+  seed: 42
+
+sampling:
+  method: "ddpm"                # "ddpm" or "ddim"
+  ddim_steps: 50                # steps for DDIM (ignored for DDPM)
+  ddim_eta: 0.0                 # 0 = deterministic DDIM, 1 = DDPM
+  cfg_scale: 3.0                # classifier-free guidance scale (1.0 = no guidance)
+
+data:
+  dataset: "mnist"
+  image_size: 28
+  normalize: true               # scale to [-1, 1]
+
+output:
+  dir: "outputs/mnist"
+  log_file: "train.log"

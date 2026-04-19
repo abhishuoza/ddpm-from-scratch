@@ -1,0 +1,49 @@
+# Quick MNIST config — for getting initial results faster
+# Uses smaller batch size for CPU training
+
+model:
+  in_channels: 1
+  out_channels: 1
+  base_channels: 64
+  channel_mults: [1, 2, 4]
+  num_res_blocks: 2
+  attention_resolutions: [7]
+  dropout: 0.1
+  image_size: 28
+  num_classes: 10
+  cfg_dropout: 0.1
+
+diffusion:
+  num_timesteps: 1000
+  schedule: "cosine"
+  beta_start: 0.0001
+  beta_end: 0.02
+  prediction_type: "epsilon"
+
+training:
+  batch_size: 64
+  learning_rate: 2.0e-4
+  weight_decay: 0.0
+  num_epochs: 15
+  ema_decay: 0.9999
+  grad_clip: 1.0
+  save_every: 5
+  sample_every: 3
+  num_sample: 64
+  num_workers: 2
+  seed: 42
+
+sampling:
+  method: "ddim"
+  ddim_steps: 50
+  ddim_eta: 0.0
+  cfg_scale: 3.0
+
+data:
+  dataset: "mnist"
+  image_size: 28
+  normalize: true
+
+output:
+  dir: "outputs/mnist_quick"
+  log_file: "train.log"

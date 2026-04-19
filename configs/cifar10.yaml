@@ -1,0 +1,49 @@
+# CIFAR-10 configuration — larger model for RGB images
+# Expected: ~3-4 hours on single GPU
+
+model:
+  in_channels: 3
+  out_channels: 3
+  base_channels: 128
+  channel_mults: [1, 2, 2, 4]
+  num_res_blocks: 2
+  attention_resolutions: [8, 16]  # attend at 8x8 and 16x16 (32→16→8→4)
+  dropout: 0.1
+  image_size: 32
+  num_classes: 10
+  cfg_dropout: 0.1
+
+diffusion:
+  num_timesteps: 1000
+  schedule: "cosine"
+  beta_start: 0.0001
+  beta_end: 0.02
+  prediction_type: "epsilon"
+
+training:
+  batch_size: 128
+  learning_rate: 2.0e-4
+  weight_decay: 0.0
+  num_epochs: 200
+  ema_decay: 0.9999
+  grad_clip: 1.0
+  save_every: 25
+  sample_every: 10
+  num_sample: 64
+  num_workers: 4
+  seed: 42
+
+sampling:
+  method: "ddim"
+  ddim_steps: 100
+  ddim_eta: 0.0
+  cfg_scale: 3.0
+
+data:
+  dataset: "cifar10"
+  image_size: 32
+  normalize: true
+
+output:
+  dir: "outputs/cifar10"
+  log_file: "train.log"

@@ -1,0 +1,52 @@
+# MNIST v2 — overnight run: bf16 AMP, 200 timesteps, DDIM-50 sampling, 250 epochs
+# Target: FID < 5 / visually indistinguishable digits
+# Expected wall-clock on RTX 4060 Laptop: ~8-12 hours
+
+model:
+  in_channels: 1
+  out_channels: 1
+  base_channels: 64
+  channel_mults: [1, 2, 4]
+  num_res_blocks: 2
+  attention_resolutions: [7]
+  dropout: 0.1
+  image_size: 28
+  num_classes: 10
+  cfg_dropout: 0.1
+
+diffusion:
+  num_timesteps: 200              # reduced from 1000 — plenty for 28x28 MNIST
+  schedule: "cosine"
+  beta_start: 0.0001
+  beta_end: 0.02
+  prediction_type: "epsilon"
+
+training:
+  batch_size: 256                 # 2x from v1; fits in 8GB with bf16
+  learning_rate: 2.0e-4
+  weight_decay: 0.0
+  num_epochs: 250                 # 5x more training than v1
+  ema_decay: 0.9999
+  grad_clip: 1.0
+  save_every: 25
+  sample_every: 10
+  num_sample: 64
+  num_workers: 4
+  seed: 42
+  use_amp: true                   # bf16 autocast on CUDA
+  amp_dtype: "bf16"
+
+sampling:
+  method: "ddim"                  # DDIM-50 for fast in-training sample grids
+  ddim_steps: 50
+  ddim_eta: 0.0
+  cfg_scale: 3.0
+
+data:
+  dataset: "mnist"
+  image_size: 28
+  normalize: true
+
+output:
+  dir: "outputs/mnist_v2"
+  log_file: "train.log"

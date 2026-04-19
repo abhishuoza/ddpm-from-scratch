@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ddpm-from-scratch"
+version = "0.1.0"
+description = "Denoising Diffusion Probabilistic Models (DDPM) implemented from scratch in PyTorch"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Abhishu Oza", email = "abhishu.oza@gmail.com"},
+]
+keywords = ["diffusion", "ddpm", "ddim", "generative-models", "pytorch", "deep-learning"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "torch>=2.0.0",
+    "torchvision>=0.15.0",
+    "numpy>=1.24.0",
+    "Pillow>=9.0.0",
+    "tqdm>=4.65.0",
+    "pyyaml>=6.0",
+    "matplotlib>=3.7.0",
+    "einops>=0.7.0",
+]
+
+[project.optional-dependencies]
+eval = [
+    "torch-fidelity>=0.3.0",
+    "scipy>=1.10.0",
+    "clean-fid>=0.1.35",
+]
+dev = [
+    "pytest>=7.0",
+    "ruff>=0.1.0",
+]
+
+[project.urls]
+Repository = "https://github.com/abhishuoza/ddpm-from-scratch"
+
+[project.scripts]
+ddpm-train = "ddpm.train:main"
+ddpm-sample = "ddpm.sample:main"
+ddpm-evaluate = "ddpm.evaluate:main"
+
+[tool.setuptools.packages.find]
+include = ["ddpm*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
